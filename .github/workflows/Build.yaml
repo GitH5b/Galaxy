@@ -1,0 +1,43 @@
+name: Build Click on Frames
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            os: windows-latest
+            target: Win64
+          - name: Android64
+            os: ubuntu-latest
+            target: Android64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Extract mod source
+        run: python -c "from zipfile import ZipFile; ZipFile('source code.zip').extractall('build-source')"
+
+      - name: Build Geode mod
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          path: build-source/Click-on-frames-copilot-code-quality-review
+          target: ${{ matrix.target }}
+          sdk: latest
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: click-on-frames-${{ matrix.name }}
+          path: ${{ steps.build.outputs.build-output }}
+          if-no-files-found: error
