@@ -1,1 +1,25 @@
-click between frames
+# Click on Frames
+
+Click on Frames is a Geode mod for Geometry Dash focused on responsive input
+and consistent gameplay simulation across display refresh rates.
+
+## Features
+
+- **Click on Frames:** applies keyboard and mouse button changes directly when
+  the game input handler receives them.
+- **High-rate physics:** optionally substeps gameplay updates at 120, 240, or
+  360 Hz. Disable it to return to the game's native update behavior.
+- **VSync and frame pacing:** optional VSync on Windows and macOS, plus a
+  configurable frame-pacing target.
+- **Windows physics bypass:** optionally uses the actual frame delta instead
+  of the game's modified delta.
+- **Input Dev Mode:** displays the physics frame number, held logical button
+  IDs for both players, and recent press/release events.
+
+Timing-sensitive levels can behave differently with high-rate simulation; try
+the settings that work best for your setup. The Windows-only options are
+available only on Windows, and mobile display synchronization is managed by
+the operating system.
+
+Download the `.geode` file for your platform from the
+[latest release](https://github.com/GitH5b/Galaxy/releases/latest).
