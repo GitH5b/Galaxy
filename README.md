@@ -23,3 +23,8 @@ the operating system.
 
 Download the `.geode` file for your platform from the
 [latest release](https://github.com/GitH5b/Galaxy/releases/latest).
+
+## Builds
+
+GitHub Actions builds Windows and Android64 `.geode` artifacts on pushes and
+pull requests.
