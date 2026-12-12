@@ -16,12 +16,10 @@ and consistent gameplay simulation across display refresh rates.
   configurable frame-pacing target.
 - **Intel texture optimizer:** optionally uses nearest-neighbor filtering on
   Windows Intel GPUs with OpenGL 4.3+, which may look more pixelated.
-- **GPU sprite renderer prototype:** an experimental Windows-only compute
-  visibility test samples live sprite bounds during normal rendering, plus a
-  custom-shader draw path for up to 128 standalone standard-shader sprites per
-  rendered frame. Batched and other-shader sprites stay on the vanilla path;
-  it avoids walking the full scene graph and is not yet a performance
-  optimization.
+- **GPU sprite diagnostic:** an experimental Windows-only compute visibility
+  test samples up to 128 live sprite bounds per rendered frame. All sprites
+  use vanilla rendering; it avoids walking the full scene graph and does not
+  use a custom Cocos shader path. It is not yet a performance optimization.
 - **Edge-jump grace:** optionally accepts one jump press shortly after leaving
   the ground. It is off by default and configurable from 40-120 ms.
 - **Windows physics bypass:** optionally uses the actual frame delta instead
