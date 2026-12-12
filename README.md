@@ -9,10 +9,15 @@ and consistent gameplay simulation across display refresh rates.
   the game input handler receives them.
 - **High-rate physics:** optionally substeps gameplay updates at 120, 240, or
   360 Hz. Disable it to return to the game's native update behavior.
+- **Crazy Mode:** optionally removes the per-frame cap on physics catch-up
+  steps while retaining the selected 120-360 Hz rate. Disabled by default;
+  long frame stalls can cause severe CPU spikes or freezes.
 - **VSync and frame pacing:** optional VSync on Windows and macOS, plus a
   configurable frame-pacing target.
 - **Intel texture optimizer:** optionally uses nearest-neighbor filtering on
   Windows Intel GPUs with OpenGL 4.3+, which may look more pixelated.
+- **Edge-jump grace:** optionally accepts one jump press shortly after leaving
+  the ground. It is off by default and configurable from 40-120 ms.
 - **Windows physics bypass:** optionally uses the actual frame delta instead
   of the game's modified delta.
 - **Input Dev Mode:** displays the physics frame number, held logical button
