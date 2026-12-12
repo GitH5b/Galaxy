@@ -16,9 +16,14 @@ and consistent gameplay simulation across display refresh rates.
   configurable frame-pacing target.
 - **Intel texture optimizer:** optionally uses nearest-neighbor filtering on
   Windows Intel GPUs with OpenGL 4.3+, which may look more pixelated.
-- **GPU renderer probe:** an experimental Windows-only compute-shader test
-  captures scene-node bounds and reports visibility results. Vanilla rendering
-  remains active; this diagnostic is not yet a performance optimization.
+- **GPU sprite renderer prototype:** an experimental Windows-only compute
+  visibility test plus a custom-shader draw path for up to 128 standalone
+  standard-shader sprites per physics update. Batched and other-shader sprites
+  stay on the vanilla path; this prototype is not yet a performance
+  optimization.
+- **Expanded Input Dev Mode:** reports frame and physics timing, enabled
+  display/physics options, GPU/driver details, node and visibility counts,
+  custom sprite draws, and probe timings.
 - **Edge-jump grace:** optionally accepts one jump press shortly after leaving
   the ground. It is off by default and configurable from 40-120 ms.
 - **Windows physics bypass:** optionally uses the actual frame delta instead
